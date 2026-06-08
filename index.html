@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Denis Ustavschikov — Senior Android Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --blue:#1A56DB;--blue-lt:#EBF5FF;--dark:#111827;--mid:#374151;
+      --muted:#6B7280;--border:#E5E7EB;--bg:#F9FAFB;--white:#ffffff;
+      --radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:0 4px 16px rgba(0,0,0,.10);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6;font-size:15px}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* HEADER */
+    header{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+      padding:0 24px;height:58px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .header-name{font-weight:700;font-size:16px;color:var(--dark)}
+    .header-right{display:flex;align-items:center;gap:12px}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+    .lang-toggle button{
+      border:none;background:none;cursor:pointer;padding:5px 12px;
+      font-size:13px;font-weight:600;color:var(--muted);font-family:inherit;transition:all .15s;
+    }
+    .lang-toggle button.active{background:var(--blue);color:#fff}
+    .btn-cv{
+      background:var(--blue);color:#fff;border:none;border-radius:8px;
+      padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;
+      font-family:inherit;transition:opacity .15s;display:flex;align-items:center;gap:6px;
+    }
+    .btn-cv:hover{opacity:.88}
+
+    /* LAYOUT */
+    .container{max-width:880px;margin:0 auto;padding:40px 24px 80px}
+    section{margin-bottom:48px}
+    .section-title{
+      font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--blue);margin-bottom:20px;padding-bottom:10px;
+      border-bottom:2px solid var(--blue-lt);
+    }
+
+    /* HERO */
+    .hero{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      padding:36px 40px;box-shadow:var(--shadow);margin-bottom:48px;
+      display:flex;gap:32px;align-items:flex-start;
+    }
+    .hero-photo{
+      width:100px;height:100px;border-radius:50%;object-fit:cover;
+      border:3px solid var(--blue-lt);flex-shrink:0;
+    }
+    .hero-body{flex:1}
+    .hero-name{font-size:30px;font-weight:700;color:var(--dark);margin-bottom:4px}
+    .hero-title{font-size:16px;font-weight:500;color:var(--blue);margin-bottom:16px}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin-bottom:20px}
+    .hero-meta span{display:flex;align-items:center;gap:5px}
+    .hero-links{display:flex;flex-wrap:wrap;gap:8px}
+    .hero-link{
+      display:inline-flex;align-items:center;gap:6px;
+      background:var(--bg);border:1px solid var(--border);border-radius:8px;
+      padding:6px 12px;font-size:13px;font-weight:500;color:var(--mid);
+      transition:border-color .15s,color .15s;
+    }
+    .hero-link:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+
+    /* ABOUT */
+    .about-text{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      padding:24px 28px;box-shadow:var(--shadow);color:var(--mid);line-height:1.75;
+    }
+
+    /* EXPERIENCE */
+    .exp-list{display:flex;flex-direction:column;gap:16px}
+    .exp-card{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      padding:24px 28px;box-shadow:var(--shadow);transition:box-shadow .2s;
+    }
+    .exp-card:hover{box-shadow:var(--shadow-md)}
+    .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+    .exp-role{font-size:16px;font-weight:700;color:var(--dark)}
+    .exp-company{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:4px}
+    .exp-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .exp-date{font-size:12px;color:var(--muted);font-weight:500}
+    .exp-dur{
+      font-size:11px;color:var(--white);background:var(--muted);
+      border-radius:20px;padding:2px 8px;font-weight:600;
+    }
+    .exp-industry{font-size:12px;color:var(--muted);margin-bottom:2px}
+    .exp-sub{
+      font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+      color:var(--muted);margin:14px 0 6px;
+    }
+    .exp-bullets{list-style:none;padding:0;margin-top:10px}
+    .exp-bullets li{
+      padding:4px 0 4px 16px;position:relative;
+      color:var(--mid);font-size:14px;line-height:1.65;
+    }
+    .exp-bullets li::before{
+      content:'';position:absolute;left:0;top:13px;
+      width:5px;height:5px;background:var(--blue);border-radius:50%;
+    }
+
+    /* SKILLS */
+    .skills-grid{display:flex;flex-direction:column;gap:10px}
+    .skill-row{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      padding:13px 20px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;
+    }
+    .skill-label{font-size:12px;font-weight:700;color:var(--dark);min-width:130px;padding-top:3px}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{background:var(--blue-lt);color:var(--blue);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:500}
+    .tag.green{background:#ECFDF5;color:#059669}
+    .tag.purple{background:#F5F3FF;color:#7C3AED}
+    .tag.orange{background:#FFF7ED;color:#D97706}
+    .tag.grey{background:var(--bg);color:var(--mid);border:1px solid var(--border)}
+
+    /* APPS */
+    .apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+    .app-card{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      padding:16px 18px;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s;
+      display:flex;flex-direction:column;gap:5px;
+    }
+    .app-card:hover{box-shadow:var(--shadow-md);border-color:var(--blue);text-decoration:none}
+    .app-name{font-size:14px;font-weight:700;color:var(--dark)}
+    .app-desc{font-size:12px;color:var(--muted)}
+    .app-store{font-size:11px;color:var(--blue);margin-top:4px;display:flex;align-items:center;gap:4px}
+
+    /* EDUCATION */
+    .edu-list{display:flex;flex-direction:column;gap:12px}
+    .edu-card{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      padding:18px 24px;box-shadow:var(--shadow);
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    }
+    .edu-degree{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:3px}
+    .edu-uni{font-size:13px;color:var(--muted)}
+    .edu-year{font-size:13px;font-weight:700;color:var(--white);background:var(--blue);border-radius:8px;padding:4px 12px}
+
+    /* FOOTER */
+    footer{text-align:center;padding:32px 24px;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
+
+    /* RESPONSIVE */
+    @media(max-width:640px){
+      .hero{flex-direction:column;padding:24px 20px;gap:20px}
+      .hero-photo{width:80px;height:80px}
+      .hero-name{font-size:24px}
+      .skill-row{flex-direction:column}
+      .skill-label{min-width:unset}
+      .btn-cv .btn-label{display:none}
+    }
+
+    /* LANG */
+    [data-lang]{display:none}
+    [data-lang].vis{display:block}
+    .il{display:none}
+    .il.vis{display:inline}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-name">Denis Ustavschikov</div>
+  <div class="header-right">
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-ru" onclick="setLang('ru')">RU</button>
+    </div>
+    <a id="cv-link" href="https://docs.google.com/document/d/1HfMf9jaoRtZwTyZC8BfO6OXkLIynvnTu" target="_blank" style="text-decoration:none">
+      <button class="btn-cv">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 3v12"/></svg>
+        <span class="btn-label il vis" data-lang="en">Download CV</span>
+        <span class="btn-label il" data-lang="ru">Скачать резюме</span>
+      </button>
+    </a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-photo" src="photo_2026-06-08_18-04-39.jpg" alt="Denis Ustavschikov" onerror="this.style.display='none'"/>
+    <div class="hero-body">
+      <div class="hero-name">Denis Ustavschikov</div>
+      <div class="hero-title">
+        <span class="il vis" data-lang="en">Senior Android Developer · Lead Engineer</span>
+        <span class="il" data-lang="ru">Senior Android Developer · Lead-разработчик</span>
+      </div>
+      <div class="hero-meta">
+        <span>📍 <span class="il vis" data-lang="en">Nizhny Novgorod · Remote</span><span class="il" data-lang="ru">Нижний Новгород · Удалённо</span></span>
+        <span>🇬🇧 <span class="il vis" data-lang="en">English B2</span><span class="il" data-lang="ru">Английский B2</span></span>
+        <span>⏱ 12+ <span class="il vis" data-lang="en">years exp.</span><span class="il" data-lang="ru">лет опыта</span></span>
+      </div>
+      <div class="hero-links">
+        <a class="hero-link" href="mailto:squarerat1994@gmail.com">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          squarerat1994@gmail.com
+        </a>
+        <a class="hero-link" href="https://t.me/ustadenis" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+          @ustadenis
+        </a>
+        <a class="hero-link" href="https://github.com/ustadenis" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a class="hero-link" href="https://linkedin.com/in/denis-ustavschikov-b93a39131" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a class="hero-link" href="tel:+79290503653">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +7 929 050-36-53
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="section-title">
+      <span class="il vis" data-lang="en">About</span><span class="il" data-lang="ru">Обо мне</span>
+    </div>
+    <div class="about-text">
+      <span data-lang="en" class="vis">Android engineer with 12+ years of commercial experience spanning mobile apps, cross-platform KMP libraries, and SDK development. Proven track record leading cross-functional teams of 2–6 engineers, driving architecture decisions, and managing release processes. At EPAM also served as Resource Manager overseeing a pool of 10–15 engineers — handling hiring, career growth, compensation planning, and retention. Strong advocate for clean architecture, modern Android tooling, and AI-augmented development workflows.</span>
+      <span data-lang="ru">Android-разработчик с 12+ годами коммерческого опыта: мобильные приложения, KMP-библиотеки, внутренние SDK. Руководил кросс-функциональными командами 2–6 человек в роли тимлида. В EPAM Systems параллельно исполнял роль Resource Manager: пул 10–15 инженеров, найм, развитие, риск-менеджмент. Обладаю глубокой экспертизой в чистой архитектуре и современном Android-стеке; активно применяю LLM-инструменты в разработке.</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="section-title">
+      <span class="il vis" data-lang="en">Experience</span><span class="il" data-lang="ru">Опыт работы</span>
+    </div>
+    <div class="exp-list">
+
+      <!-- Tabby -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Senior Core Android Developer</div><div class="exp-company">Tabby</div></div>
+          <div class="exp-meta">
+            <span class="exp-date"><span class="il vis" data-lang="en">Feb 2024 – Present</span><span class="il" data-lang="ru">Февраль 2024 – настоящее время</span></span>
+          </div>
+        </div>
+        <div class="exp-industry"><span class="il vis" data-lang="en">Fintech / BNPL · Remote</span><span class="il" data-lang="ru">Финтех / BNPL · Удалённо</span></div>
+        <ul class="exp-bullets">
+          <li><span class="il vis" data-lang="en">Core team member responsible for overall app architecture and maintainability.</span><span class="il" data-lang="ru">Член core-команды, ответственный за архитектуру мобильного приложения.</span></li>
+          <li><span class="il vis" data-lang="en">Owned the navigation architecture, ensuring scalable routing across features.</span><span class="il" data-lang="ru">Отвечал за навигационную архитектуру приложения, обеспечивая масштабируемую маршрутизацию между фичами.</span></li>
+          <li><span class="il vis" data-lang="en">Led technical compliance with Central Bank requirements — implemented required changes and passed audits.</span><span class="il" data-lang="ru">Обеспечивал техническое соответствие требованиям регуляторов: реализовывал необходимые доработки продукта, успешно прошёл аудиты.</span></li>
+          <li><span class="il vis" data-lang="en">Designed and rolled out the release management process, reducing release cycle overhead.</span><span class="il" data-lang="ru">Разработал и внедрил процессы release management, снизив накладные расходы на релизный цикл.</span></li>
+          <li><span class="il vis" data-lang="en">Integrated LLM tooling into daily development workflows, measurably increasing team velocity.</span><span class="il" data-lang="ru">Интегрировал LLM-инструменты в рабочие процессы разработки, повысив продуктивность команды.</span></li>
+          <li><span class="il vis" data-lang="en">Developed AI-powered internal tools and agents to automate repetitive development tasks.</span><span class="il" data-lang="ru">Разработал AI-агентов и внутренние инструменты для автоматизации рутинных задач разработчиков.</span></li>
+          <li><span class="il vis" data-lang="en">Authored custom Gradle plugins, tasks, and convention plugins to standardize project build configuration.</span><span class="il" data-lang="ru">Разработал и поддерживал кастомные Gradle-плагины, таски и convention-плагины для стандартизации конфигурации сборки.</span></li>
+        </ul>
+      </div>
+
+      <!-- EPAM 2022-2024 -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Lead Android Developer</div><div class="exp-company">EPAM Systems</div></div>
+          <div class="exp-meta">
+            <span class="exp-date"><span class="il vis" data-lang="en">Dec 2022 – Feb 2024</span><span class="il" data-lang="ru">Декабрь 2022 – Февраль 2024</span></span>
+            <span class="exp-dur">1 yr 2 mos</span>
+          </div>
+        </div>
+        <div class="exp-industry"><span class="il vis" data-lang="en">IT Consulting / Outsourcing · Remote</span><span class="il" data-lang="ru">IT-консалтинг / Аутсорсинг · Удалённо</span></div>
+        <div class="exp-sub"><span class="il vis" data-lang="en">Engineering</span><span class="il" data-lang="ru">Техническая разработка</span></div>
+        <ul class="exp-bullets">
+          <li><span class="il vis" data-lang="en">Led a KMP migration in a healthcare project: refactored legacy iOS and Android codebases into a unified KMP infrastructure.</span><span class="il" data-lang="ru">Руководил KMP-миграцией в Healthcare-проекте: рефакторинг нативных iOS и Android-приложений в единую KMP-инфраструктуру.</span></li>
+          <li><span class="il vis" data-lang="en">Developed and maintained an internal B2B SDK for Android and iOS applications.</span><span class="il" data-lang="ru">Разработал и поддерживал внутренний B2B SDK, используемый в нативных Android и iOS приложениях.</span></li>
+          <li><span class="il vis" data-lang="en">Established and enforced modern Android development standards across the project.</span><span class="il" data-lang="ru">Сформировал и поддерживал стандарты современной Android-разработки на проекте.</span></li>
+          <li><span class="il vis" data-lang="en">Established Scrum processes: sprint planning, feature estimation, backlog grooming.</span><span class="il" data-lang="ru">Внедрил и вёл Scrum-процессы: планирование спринтов, оценка задач и фич.</span></li>
+          <li><span class="il vis" data-lang="en">Led cross-functional squads of 2–6 engineers.</span><span class="il" data-lang="ru">Руководил кросс-функциональными командами 2–6 человек.</span></li>
+        </ul>
+        <div class="exp-sub">Resource Management</div>
+        <ul class="exp-bullets">
+          <li><span class="il vis" data-lang="en">Managed a pool of 10–15 Android engineers: utilization, project matching, bench reduction.</span><span class="il" data-lang="ru">Управлял выделенным пулом 10–15 Android-инженеров: планирование утилизации, распределение по проектам, работа с бенчем.</span></li>
+          <li><span class="il vis" data-lang="en">Led full-cycle hiring: sourced, screened, interviewed, and onboarded engineers.</span><span class="il" data-lang="ru">Полный цикл найма: поиск, скрининг, проведение собеседований и онбординг инженеров в проекты.</span></li>
+          <li><span class="il vis" data-lang="en">Planned vacations, compensation reviews, and grade promotions.</span><span class="il" data-lang="ru">Планировал отпуска, пересматривал заработные платы, продвигал инженеров на новые грейды.</span></li>
+          <li><span class="il vis" data-lang="en">Conducted 1-on-1s, career development planning, and grade assessments.</span><span class="il" data-lang="ru">Проводил регулярные 1-on-1, планировал карьерное развитие, вёл работу по грейдированию.</span></li>
+          <li><span class="il vis" data-lang="en">Risk management: identified at-risk engineers, applied retention policies, resolved staffing gaps.</span><span class="il" data-lang="ru">Риск-менеджмент: выявление рисков удержания, применение retention-политик, закрытие нехватки ресурсов на проектах.</span></li>
+        </ul>
+      </div>
+
+      <!-- VK -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Senior Android Engineer</div><div class="exp-company">VK</div></div>
+          <div class="exp-meta">
+            <span class="exp-date"><span class="il vis" data-lang="en">Jun 2022 – Dec 2022</span><span class="il" data-lang="ru">Июнь 2022 – Декабрь 2022</span></span>
+            <span class="exp-dur">6 mos</span>
+          </div>
+        </div>
+        <div class="exp-industry"><span class="il vis" data-lang="en">Internet / Social Media · Remote</span><span class="il" data-lang="ru">Интернет / Социальные сети · Удалённо</span></div>
+        <ul class="exp-bullets">
+          <li><span class="il vis" data-lang="en">Part of the Onboarding team: owned end-to-end user registration and activation flows.</span><span class="il" data-lang="ru">В команде Onboarding отвечал за end-to-end флоу регистрации и активации новых пользователей.</span></li>
+          <li><span class="il vis" data-lang="en">Increased onboarding funnel conversion through performance optimization and UX-driven refactoring.</span><span class="il" data-lang="ru">Повысил конверсию онбординг-воронки через оптимизацию производительности и рефакторинг.</span></li>
+          <li><span class="il vis" data-lang="en">Worked within a large-scale production codebase, applying modern Android architecture and tooling.</span><span class="il" data-lang="ru">Работал с современным Android-стеком в высоконагруженном production-приложении масштаба ВКонтакте.</span></li>
+        </ul>
+      </div>
+
+      <!-- EPAM 2018-2022 -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Lead Android Developer</div><div class="exp-company">EPAM Systems</div></div>
+          <div class="exp-meta">
+            <span class="exp-date"><span class="il vis" data-lang="en">Jul 2018 – Jun 2022</span><span class="il" data-lang="ru">Июль 2018 – Июнь 2022</span></span>
+            <span class="exp-dur">3 yrs 11 mos</span>
+          </div>
+        </div>
+        <div class="exp-industry"><span class="il vis" data-lang="en">IT Consulting / Outsourcing · Remote</span><span class="il" data-lang="ru">IT-консалтинг / Аутсорсинг · Удалённо</span></div>
+        <ul class="exp-bullets">
+          <li><span class="il vis" data-lang="en">Built Android applications from scratch using Clean Architecture, MVI/MVVM.</span><span class="il" data-lang="ru">Разрабатывал Android-приложения с нуля на Clean Architecture / MVI / MVVM.</span></li>
+          <li><span class="il vis" data-lang="en">Developed a reusable internal SDK for B2B Android applications.</span><span class="il" data-lang="ru">Разработал внутренний SDK для B2B Android-приложений.</span></li>
+          <li><span class="il vis" data-lang="en">Drove code quality: code reviews, unit &amp; integration testing, static analysis.</span><span class="il" data-lang="ru">Обеспечивал качество кода: код-ревью, unit- и интеграционные тесты, настройка статического анализа.</span></li>
+          <li><span class="il vis" data-lang="en">Tech lead on project squads: sprint facilitation, delivery planning, stakeholder communication.</span><span class="il" data-lang="ru">Роль тимлида: фасилитация спринтов, планирование поставок, коммуникация со стейкхолдерами.</span></li>
+        </ul>
+      </div>
+
+      <!-- MERA -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Android &amp; C/C++ Developer → Senior Engineer</div><div class="exp-company">MERA</div></div>
+          <div class="exp-meta">
+            <span class="exp-date"><span class="il vis" data-lang="en">Feb 2014 – Jul 2018</span><span class="il" data-lang="ru">Февраль 2014 – Июль 2018</span></span>
+            <span class="exp-dur">4 yrs 5 mos</span>
+          </div>
+        </div>
+        <div class="exp-industry"><span class="il vis" data-lang="en">Software Development / Telecom · Nizhny Novgorod</span><span class="il" data-lang="ru">Разработка ПО / Телеком · Нижний Новгород</span></div>
+        <ul class="exp-bullets">
+          <li><span class="il vis" data-lang="en">Advanced from junior to senior engineer over 4 years across product and R&D environments.</span><span class="il" data-lang="ru">Вырос от junior до senior-инженера за 4 года в продуктовой и R&D среде.</span></li>
+          <li><span class="il vis" data-lang="en">Built Android apps from scratch: ELD (trucking), WakeMeHere (GPS alarms), We-Connect (BLE), 360-degree video player.</span><span class="il" data-lang="ru">Разработал с нуля: ELD (мониторинг водителей), WakeMeHere (GPS-будильник), We-Connect (BLE-устройства), 360-градусный видеоплеер.</span></li>
+          <li><span class="il vis" data-lang="en">Developed a cross-platform VoIP softphone engine in C/C++ (Android, iOS, Windows, Linux): SIP/H.323 integration.</span><span class="il" data-lang="ru">Разработал кросс-платформенный VoIP softphone-движок на C/C++ (Android, iOS, Windows, Linux): интеграция SIP/H.323.</span></li>
+          <li><span class="il vis" data-lang="en">Built complex custom UI components; integrated Google Maps API, Bluetooth, and hardware sensors.</span><span class="il" data-lang="ru">Реализовывал сложные кастомные UI-компоненты; интегрировал Google Maps API, Bluetooth и аппаратные датчики.</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-title">
+      <span class="il vis" data-lang="en">Technical Skills</span><span class="il" data-lang="ru">Технические навыки</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <div class="skill-label"><span class="il vis" data-lang="en">Languages</span><span class="il" data-lang="ru">Языки</span></div>
+        <div class="skill-tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">C/C++</span><span class="tag grey">Swift</span><span class="tag grey">Objective-C</span><span class="tag grey">PHP</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Android Stack</div>
+        <div class="skill-tags"><span class="tag">Jetpack Compose</span><span class="tag">KMP</span><span class="tag">Coroutines</span><span class="tag">Flow</span><span class="tag">Dagger/Hilt</span><span class="tag">Retrofit</span><span class="tag">OkHttp</span><span class="tag">Room</span><span class="tag">WorkManager</span><span class="tag">Navigation</span><span class="tag">REST</span><span class="tag">GraphQL</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="il vis" data-lang="en">Architecture</span><span class="il" data-lang="ru">Архитектура</span></div>
+        <div class="skill-tags"><span class="tag purple">Clean Architecture</span><span class="tag purple">MVVM</span><span class="tag purple">MVI</span><span class="tag purple">MVP</span><span class="tag purple">SDK design</span><span class="tag purple">KMP</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="il vis" data-lang="en">Testing</span><span class="il" data-lang="ru">Тестирование</span></div>
+        <div class="skill-tags"><span class="tag green">JUnit</span><span class="tag green">Espresso</span><span class="tag green">Mockito</span><span class="tag green">Robolectric</span><span class="tag green">UI Automator</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">AI &amp; LLM</div>
+        <div class="skill-tags"><span class="tag orange">Claude Code</span><span class="tag orange">OpenAI Codex</span><span class="tag orange">Firebender</span><span class="tag orange">AI Agents</span><span class="tag orange">LLM-assisted dev</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="il vis" data-lang="en">Tools &amp; Process</span><span class="il" data-lang="ru">Инструменты</span></div>
+        <div class="skill-tags"><span class="tag grey">Git</span><span class="tag grey">CI/CD</span><span class="tag grey">Gradle plugins</span><span class="tag grey">Scrum</span><span class="tag grey">Kanban</span><span class="tag grey">XP</span><span class="tag grey">Code Review</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="il vis" data-lang="en">Cloud</span><span class="il" data-lang="ru">Облако</span></div>
+        <div class="skill-tags"><span class="tag green">Firebase</span><span class="tag green">GCP</span><span class="tag green">AWS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section>
+    <div class="section-title">
+      <span class="il vis" data-lang="en">Published Apps</span><span class="il" data-lang="ru">Опубликованные приложения</span>
+    </div>
+    <div class="apps-grid">
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=app.tabby.client" target="_blank">
+        <div class="app-name">Tabby</div>
+        <div class="app-desc">BNPL / Fintech</div>
+        <div class="app-store"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play</div>
+      </a>
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=com.vkontakte.android" target="_blank">
+        <div class="app-name">VKontakte</div>
+        <div class="app-desc"><span class="il vis" data-lang="en">Social Media (VK)</span><span class="il" data-lang="ru">Социальные сети (VK)</span></div>
+        <div class="app-store"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play</div>
+      </a>
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=ru.filit.mvideo.b2c" target="_blank">
+        <div class="app-name">M.Video B2C</div>
+        <div class="app-desc"><span class="il vis" data-lang="en">Retail (EPAM)</span><span class="il" data-lang="ru">Ретейл (EPAM)</span></div>
+        <div class="app-store"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play</div>
+      </a>
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=ru.mvm.eldo" target="_blank">
+        <div class="app-name">Eldorado</div>
+        <div class="app-desc"><span class="il vis" data-lang="en">Retail / E-commerce (EPAM)</span><span class="il" data-lang="ru">Ретейл / E-commerce (EPAM)</span></div>
+        <div class="app-store"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play</div>
+      </a>
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=com.standardinnovation.weconnect" target="_blank">
+        <div class="app-name">We-Connect</div>
+        <div class="app-desc"><span class="il vis" data-lang="en">IoT / BLE (MERA)</span><span class="il" data-lang="ru">IoT / BLE-устройства (MERA)</span></div>
+        <div class="app-store"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play</div>
+      </a>
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=com.gotitlife.android" target="_blank">
+        <div class="app-name">GotIt</div>
+        <div class="app-desc">Healthcare · Side project (KMP)</div>
+        <div class="app-store"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="section-title">
+      <span class="il vis" data-lang="en">Education</span><span class="il" data-lang="ru">Образование</span>
+    </div>
+    <div class="edu-list">
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree"><span class="il vis" data-lang="en">Master's degree — Business Informatics / Data Mining</span><span class="il" data-lang="ru">Магистратура — Бизнес-информатика / Интеллектуальный анализ данных</span></div>
+          <div class="edu-uni"><span class="il vis" data-lang="en">HSE University, Nizhny Novgorod</span><span class="il" data-lang="ru">НИУ «Высшая школа экономики», Нижний Новгород</span></div>
+        </div>
+        <div class="edu-year">2018</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree"><span class="il vis" data-lang="en">Bachelor's degree — Information Systems in Physical Research</span><span class="il" data-lang="ru">Бакалавриат — Информационные системы в физических исследованиях</span></div>
+          <div class="edu-uni"><span class="il vis" data-lang="en">Lobachevsky State University, Nizhny Novgorod</span><span class="il" data-lang="ru">ННГУ им. Н.И. Лобачевского, Нижний Новгород</span></div>
+        </div>
+        <div class="edu-year">2016</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span data-lang="en" class="vis">Denis Ustavschikov · Senior Android Developer · squarerat1994@gmail.com</span>
+  <span data-lang="ru">Уставщиков Денис · Senior Android Developer · squarerat1994@gmail.com</span>
+</footer>
+
+<script>
+  const CV = {
+    en: 'https://docs.google.com/document/d/1HfMf9jaoRtZwTyZC8BfO6OXkLIynvnTu',
+    ru: 'https://docs.google.com/document/d/1-ccQwXZ_tOgqap82tBE6cbwkZvjo-Xop'
+  };
+
+  function setLang(lang) {
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      const isInline = el.classList.contains('il');
+      const match = el.dataset.lang === lang;
+      el.classList.toggle('vis', match);
+    });
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    document.getElementById('cv-link').href = CV[lang];
+    document.documentElement.lang = lang;
+  }
+
+  setLang('en');
+</script>
+</body>
+</html>
